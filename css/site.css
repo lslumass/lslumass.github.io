@@ -60,6 +60,11 @@
   .nav ul a:hover { color: var(--accent); text-decoration: none; }
 
   /* Hero */
+  .notice { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 10px 0; font-size: .93rem; }
+  .notice .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .notice-tag { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .notice p { margin: 0; }
+  .notice a { font-weight: 600; white-space: nowrap; }
   .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
   .hero .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 44px; align-items: center; }
   .hero img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; }
