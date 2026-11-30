@@ -173,6 +173,14 @@
   /* Contact */
   .contact-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .office { font-style: normal; margin-top: 28px; color: var(--muted); line-height: 1.6; }
+  .program-list { margin: 0 0 4px; padding-left: 1.15em; color: var(--muted); font-size: .95rem; }
+  .program-list li { margin-bottom: 6px; }
+  .program-pointer { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+  .program-apply { margin-top: 36px; max-width: 46em; }
+  .program-apply h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; }
+  .program-apply p { color: var(--muted); margin-bottom: 12px; }
+  .program-apply .program-list { margin-bottom: 14px; }
+  .program-apply .contact-grid { margin-top: 18px; }
   .office-label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 
   footer { padding: 32px 0 48px; color: var(--muted); font-size: .88rem; }
