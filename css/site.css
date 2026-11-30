@@ -178,6 +178,7 @@
   /* Contact */
   .contact-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .office { font-style: normal; margin-top: 28px; color: var(--muted); line-height: 1.6; }
+  .lede + .lede { margin-top: -22px; }
   .program-list { margin: 0 0 4px; padding-left: 1.15em; color: var(--muted); font-size: .95rem; }
   .program-list li { margin-bottom: 6px; }
   .program-pointer { margin-top: 18px; color: var(--muted); font-size: .95rem; }
