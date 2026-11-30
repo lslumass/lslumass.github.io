@@ -33,7 +33,7 @@
     return o.join(', ');
   }
   function value(r) {
-    if (r.value === '') return r.repository_id ? 'in repository' : 'in source';
+    if (r.value === '') return r.profile ? 'per residue (CSV)' : r.repository_id ? 'in repository' : 'in source';
     return r.value + (r.unit && r.unit !== 'fraction' ? ' ' + r.unit : '');
   }
   function tabs() {
@@ -44,17 +44,20 @@
       $('exp-tabs').appendChild(b);
     });
   }
+  function modKind(r) { return r.modification ? r.modification.split(/[:( ]/)[0] : ''; }
   function observables() {
     var s = $('exp-obs'), seen = {};
     s.length = 1;
+    var m = $('exp-mod'), mk = {}; m.length = 2;
+    rows.forEach(function (r) { var k = modKind(r); if (k && (!tech || r.technique === tech) && !mk[k]) { mk[k] = 1; m.appendChild(new Option(k.charAt(0).toUpperCase() + k.slice(1), k)); } });
     rows.forEach(function (r) { if ((!tech || r.technique === tech) && !seen[r.observable]) { seen[r.observable] = 1; s.appendChild(new Option(r.observable.charAt(0).toUpperCase() + r.observable.slice(1), r.observable)); } });
   }
   function render() {
     Array.from($('exp-tabs').children).forEach(function (b) { b.setAttribute('aria-selected', b.dataset.k === tech ? 'true' : 'false'); });
-    var q = $('exp-q').value.trim().toLowerCase(), obs = $('exp-obs').value, sort = $('exp-sort').value;
+    var q = $('exp-q').value.trim().toLowerCase(), obs = $('exp-obs').value, sort = $('exp-sort').value, mod = $('exp-mod').value;
     var list = rows.filter(function (r) {
-      return (!tech || r.technique === tech) && (!obs || r.observable === obs) &&
-        (!q || (r.system + ' ' + r.detail + ' ' + r.source + ' ' + r.repository_id + ' ' + r.observable + ' ' + r.sample + ' ' + r.organism + ' ' + r.uniprot + ' ' + r.conditions + ' ' + r.salt).toLowerCase().indexOf(q) >= 0);
+      return (!tech || r.technique === tech) && (!mod || (mod === 'any' ? !!r.modification : modKind(r) === mod)) && (!obs || r.observable === obs || (obs === 'mean helicity' && /mean helicity/.test(r.observable)) || (obs === 'chemical shifts' && /^chemical shifts/.test(r.observable))) &&
+        (!q || (r.system + ' ' + r.detail + ' ' + r.source + ' ' + r.repository_id + ' ' + r.observable + ' ' + r.sample + ' ' + r.organism + ' ' + r.uniprot + ' ' + r.conditions + ' ' + r.salt + ' ' + r.modification).toLowerCase().indexOf(q) >= 0);
     });
     if (sort === 'system') list.sort(function (a, b) { return a.system.localeCompare(b.system, undefined, { numeric: true }) || a.detail.localeCompare(b.detail, undefined, { numeric: true }); });
     if (sort === 'up' || sort === 'down') list.sort(function (a, b) {
@@ -88,6 +91,9 @@
         dl.appendChild(el('dt', '', 'Entry')); dl.appendChild(el('dd', '', r.id));
         var dd = el('dd'); cites(dd, r, false);
         var rl = repo(r.repository_id); if (rl) { if (r.source) dd.appendChild(document.createTextNode('; ')); dd.appendChild(rl); }
+        if (r.rg_mff) { pair(dl, 'Refined Rg', r.rg_mff + ' ± ' + r.rg_mff_err + ' Å, ν = ' + r.nu_mff); pair(dl, 'Refinement', r.mff_note); }
+        if (r.curve) { dl.appendChild(el('dt', '', 'Scattering curve')); var cf = el('dd'); var ca = el('a', '', 'Download q, I(q), error (STARLING data set)'); ca.href = r.curve; ca.setAttribute('download', ''); cf.appendChild(ca); dl.appendChild(cf); }
+        if (r.modification) pair(dl, 'Modification', r.modification);
         if (r.sample) pair(dl, 'Sample', r.sample);
         if (r.organism) pair(dl, 'Organism', r.organism);
         if (r.uniprot) { var u = el('a', '', r.uniprot); u.href = 'https://www.uniprot.org/uniprotkb/' + r.uniprot.split('-')[0] + '/entry'; u.target = '_blank'; u.rel = 'noopener'; dl.appendChild(el('dt', '', 'UniProt')); dl.appendChild(el('dd')).appendChild(u); }
@@ -97,6 +103,7 @@
         if (r.ionic_strength_mM) pair(dl, 'Ionic strength', r.ionic_strength_mM + ' mM');
         if (r.conditions) pair(dl, /^SASD/.test(r.repository_id) ? 'Buffer' : 'As deposited', r.conditions);
         if (r.sequence) { dl.appendChild(el('dt', '', 'Sequence')); var sq = el('dd'); sq.appendChild(el('code', 'exp-seq', r.sequence)); sq.appendChild(el('span', 'exp-len', ' ' + r.sequence.length + ' residues, as deposited')); dl.appendChild(sq); }
+        if (r.profile) { dl.appendChild(el('dt', '', 'Profile')); var pf = el('dd'); var pa = el('a', '', /helicity/.test(r.observable) ? 'Download per-residue helicity (CSV)' : 'Download per-residue I/I0 (CSV)'); pa.href = r.profile; pa.setAttribute('download', ''); pf.appendChild(pa); dl.appendChild(pf); }
         dl.appendChild(el('dt', '', 'Source')); dl.appendChild(dd);
         if (r.note) { dl.appendChild(el('dt', '', 'Note')); dl.appendChild(el('dd', '', r.note)); }
         td.appendChild(dl); d.appendChild(td); body.appendChild(d);
@@ -111,6 +118,6 @@
       var li = el('li'); li.appendChild(el('strong', '', String(s[0]))); li.appendChild(el('span', '', s[1])); ul.appendChild(li);
     });
     tabs(); observables(); render();
-    ['exp-q', 'exp-obs', 'exp-sort'].forEach(function (id) { $(id).addEventListener('input', function () { open = null; render(); }); });
+    ['exp-q', 'exp-obs', 'exp-mod', 'exp-sort'].forEach(function (id) { $(id).addEventListener('input', function () { open = null; render(); }); });
   }).catch(function () { $('exp-count').textContent = 'The collection could not be loaded.'; });
 })();
