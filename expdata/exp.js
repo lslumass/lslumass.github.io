@@ -24,6 +24,14 @@
     });
   }
   function pair(dl, k, v) { dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); }
+  /* compact conditions: temperature, pH, salt or ionic strength */
+  function cond(r) {
+    var o = [];
+    if (r.temperature_K) o.push(r.temperature_K + ' K');
+    if (r.pH) o.push('pH ' + r.pH);
+    if (r.salt) o.push(r.salt); else if (r.ionic_strength_mM) o.push('I = ' + r.ionic_strength_mM + ' mM');
+    return o.join(', ');
+  }
   function value(r) {
     if (r.value === '') return r.repository_id ? 'in repository' : 'in source';
     return r.value + (r.unit && r.unit !== 'fraction' ? ' ' + r.unit : '');
@@ -46,7 +54,7 @@
     var q = $('exp-q').value.trim().toLowerCase(), obs = $('exp-obs').value, sort = $('exp-sort').value;
     var list = rows.filter(function (r) {
       return (!tech || r.technique === tech) && (!obs || r.observable === obs) &&
-        (!q || (r.system + ' ' + r.detail + ' ' + r.source + ' ' + r.repository_id + ' ' + r.observable + ' ' + r.sample + ' ' + r.organism + ' ' + r.uniprot).toLowerCase().indexOf(q) >= 0);
+        (!q || (r.system + ' ' + r.detail + ' ' + r.source + ' ' + r.repository_id + ' ' + r.observable + ' ' + r.sample + ' ' + r.organism + ' ' + r.uniprot + ' ' + r.conditions + ' ' + r.salt).toLowerCase().indexOf(q) >= 0);
     });
     if (sort === 'system') list.sort(function (a, b) { return a.system.localeCompare(b.system, undefined, { numeric: true }) || a.detail.localeCompare(b.detail, undefined, { numeric: true }); });
     if (sort === 'up' || sort === 'down') list.sort(function (a, b) {
@@ -54,6 +62,7 @@
       if (isNaN(x) || isNaN(y)) return isNaN(x) - isNaN(y);
       return sort === 'up' ? x - y : y - x;
     });
+    if (sort === 'temp') list.sort(function (a, b) { var x = +a.temperature_K || Infinity, y = +b.temperature_K || Infinity; return x - y; });
     $('exp-count').textContent = list.length + (list.length === 1 ? ' measurement' : ' measurements') + (list.length < rows.length ? ' of ' + rows.length : '');
     var body = $('exp-body'); body.textContent = '';
     list.forEach(function (r) {
@@ -63,6 +72,7 @@
       tr.appendChild(el('td', '', r.technique === 'Phase separation' ? 'Phase separation' : r.technique));
       tr.appendChild(el('td', '', r.observable));
       tr.appendChild(el('td', 'exp-num' + (r.value === '' ? ' exp-none' : ''), value(r)));
+      var c = cond(r); tr.appendChild(el('td', 'exp-cond' + (c ? '' : ' exp-none'), c || (r.conditions ? 'see entry' : 'not yet added')));
       var src = el('td', 'exp-src'), link = repo(r.repository_id);
       if (r.source) cites(src, r, true);
       if (link) { if (r.source) src.appendChild(el('br')); src.appendChild(link); }
@@ -73,7 +83,7 @@
       tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       body.appendChild(tr);
       if (open === r.id) {
-        var d = el('tr', 'exp-more'), td = el('td'); td.colSpan = 6;
+        var d = el('tr', 'exp-more'), td = el('td'); td.colSpan = 7;
         var dl = el('dl');
         dl.appendChild(el('dt', '', 'Entry')); dl.appendChild(el('dd', '', r.id));
         var dd = el('dd'); cites(dd, r, false);
@@ -81,14 +91,18 @@
         if (r.sample) pair(dl, 'Sample', r.sample);
         if (r.organism) pair(dl, 'Organism', r.organism);
         if (r.uniprot) { var u = el('a', '', r.uniprot); u.href = 'https://www.uniprot.org/uniprotkb/' + r.uniprot.split('-')[0] + '/entry'; u.target = '_blank'; u.rel = 'noopener'; dl.appendChild(el('dt', '', 'UniProt')); dl.appendChild(el('dd')).appendChild(u); }
-        if (r.conditions) pair(dl, 'Conditions', r.conditions);
+        if (r.temperature_K) pair(dl, 'Temperature', r.temperature_K + ' K (' + (Math.round((+r.temperature_K - 273.15) * 10) / 10) + ' °C)');
+        if (r.pH) pair(dl, 'pH', r.pH);
+        if (r.salt) pair(dl, 'Salt', r.salt);
+        if (r.ionic_strength_mM) pair(dl, 'Ionic strength', r.ionic_strength_mM + ' mM');
+        if (r.conditions) pair(dl, /^SASD/.test(r.repository_id) ? 'Buffer' : 'As deposited', r.conditions);
         if (r.sequence) { dl.appendChild(el('dt', '', 'Sequence')); var sq = el('dd'); sq.appendChild(el('code', 'exp-seq', r.sequence)); sq.appendChild(el('span', 'exp-len', ' ' + r.sequence.length + ' residues, as deposited')); dl.appendChild(sq); }
         dl.appendChild(el('dt', '', 'Source')); dl.appendChild(dd);
         if (r.note) { dl.appendChild(el('dt', '', 'Note')); dl.appendChild(el('dd', '', r.note)); }
         td.appendChild(dl); d.appendChild(td); body.appendChild(d);
       }
     });
-    if (!list.length) { var e = el('tr'), c = el('td', 'exp-empty', 'No measurements match these filters.'); c.colSpan = 6; e.appendChild(c); body.appendChild(e); }
+    if (!list.length) { var e = el('tr'), c = el('td', 'exp-empty', 'No measurements match these filters.'); c.colSpan = 7; e.appendChild(c); body.appendChild(e); }
   }
   fetch('expdata/index.json').then(function (r) { return r.json(); }).then(function (d) {
     rows = d.rows.map(function (a) { var o = {}; d.keys.forEach(function (k, i) { o[k] = a[i]; }); return o; });

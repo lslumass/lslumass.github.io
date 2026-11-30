@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129b">
+<link rel="stylesheet" href="css/site.css?v=20261129c">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,7 +43,7 @@
     <h2>BioExpRef</h2>
     <p class="lede">A curated collection of published experimental measurements on disordered and multidomain proteins: chain dimensions from SAXS and smFRET, local structure and long-range contacts from NMR, and saturation concentrations of phase separation. Experimental values only, each with its original source, for calibrating and benchmarking any molecular model.</p>
     <ul class="sm-stats atl-stats" id="exp-stats" aria-live="polite"></ul>
-    <p class="atl-note">In development: repository entries (SASBDB, BMRB) carry their sequence and solution conditions; the rest are being added entry by entry. <a href="expdata/experimental_reference.csv" download>Download the table (CSV)</a></p>
+    <p class="atl-note">In development: temperature, pH and salt are given where the source table or repository entry states them; the rest are being added entry by entry. <a href="expdata/experimental_reference.csv" download>Download the table (CSV)</a></p>
   </div>
 </section>
 
@@ -61,12 +61,13 @@
         <option value="system">System</option>
         <option value="up">Value, low to high</option>
         <option value="down">Value, high to low</option>
+        <option value="temp">Temperature</option>
       </select></label>
     </div>
     <p class="atl-count" id="exp-count" aria-live="polite"></p>
     <div class="exp-scroll">
       <table class="exp-table">
-        <thead><tr><th scope="col">System</th><th scope="col">Variant or detail</th><th scope="col">Technique</th><th scope="col">Observable</th><th scope="col" class="exp-num">Value</th><th scope="col">Source</th></tr></thead>
+        <thead><tr><th scope="col">System</th><th scope="col">Variant or detail</th><th scope="col">Technique</th><th scope="col">Observable</th><th scope="col" class="exp-num">Value</th><th scope="col">Conditions</th><th scope="col">Source</th></tr></thead>
         <tbody id="exp-body"></tbody>
       </table>
     </div>
