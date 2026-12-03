@@ -41,13 +41,14 @@
   <div class="wrap">
     <p class="eyebrow"><a href="models.html">Models</a> / HyRes/iCon</p>
     <h2>smFRET dyes</h2>
-    <p class="lede">Single-molecule FRET reports distances and dynamics through dyes attached to the molecule of interest, and the dyes themselves can interact with proteins and nucleic acids. To simulate labeled molecules directly, we built intermediate-resolution models of four common smFRET dyes that run with HyRes and iCon in <a href="https://github.com/lslumass/HyresBuilder" target="_blank" rel="noopener">HyresBuilder</a>.</p>
+    <p class="lede">Single-molecule FRET reports distances and dynamics through dyes attached to the molecule of interest, and the dyes themselves can interact with proteins and nucleic acids. To simulate labeled molecules directly, we built intermediate-resolution models of common smFRET dyes, on proteins, nucleic acids and poly(ADP-ribose), that run with HyRes and iCon in <a href="https://github.com/lslumass/HyresBuilder" target="_blank" rel="noopener">HyresBuilder</a>.</p>
 
     <div class="sm-block">
       <div class="sm-text">
         <span class="tag">Dye models</span>
         <h3>Attached through their linkers</h3>
         <p>Alexa Fluor 488, Alexa Fluor 594, Cy3B and CF660R are each modeled with their maleimide linker and attach to the side-chain CB bead of a cysteine, which keeps its standard HyRes parameters. Alexa Fluor 488 and 594 also come in nucleic-acid versions, linked at the 3′ oxygen and the 5′ phosphate, so dye-labeled proteins and RNA/DNA can be simulated alongside smFRET experiments.</p>
+        <p>Four cyanine labels cover the smFRET probes of poly(ADP-ribose) (PAR) and of polyU RNA: Cy3 and Cy5 with the arms used in the experiments. In each one the chromophore, with both indole rings, the methine bridge and the sulfonates, is a single rigid body, and the arm between the chromophore and the chain is flexible.</p>
         <p>Select a dye below to see its bead mapping, drawn in the same style as the iCon small molecules so that each colored region is one bead.</p>
       </div>
       <figure class="sm-fig"><img src="images/dyes/A48.svg" alt="Bead mapping of Alexa Fluor 488 attached to a cysteine through its maleimide linker" loading="lazy"><figcaption>Alexa Fluor 488 on cysteine (A48); the gray bead is the HyRes cysteine side chain.</figcaption></figure>
@@ -64,10 +65,14 @@
         </ul>
       </div>
       <div class="lib-group">
-        <h4>On nucleic acids <span class="count">2</span></h4>
+        <h4>On nucleic acids <span class="count">6</span></h4>
         <ul class="mol-grid">
           <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="R48" data-name="Alexa Fluor 488 on a nucleic acid 3′ end" data-beads="15" data-charge="−2" data-site="na"><span class="mol-name">Alexa Fluor 488</span><span class="mol-meta"><code>R48</code><span>15 beads · −2</span></span><span class="mol-meta"><span>3′ oxygen</span></span></button></li>
           <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="R59" data-name="Alexa Fluor 594 on a nucleic acid 5′ end" data-beads="25" data-charge="−2" data-site="na"><span class="mol-name">Alexa Fluor 594</span><span class="mol-meta"><code>R59</code><span>25 beads · −2</span></span><span class="mol-meta"><span>5′ phosphate</span></span></button></li>
+          <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="PY3" data-name="Cy3 on the 2′ end of poly(ADP-ribose)" data-beads="26" data-charge="−2" data-site="na" data-note="Each color is one bead. The * is the last ADP-ribose unit of PAR, which uses its own model." data-desc="Sulfonated Cy3 on N6-(6-aminohexyl)-dAMP, added to the 2′ end of PAR (Badiee et al., PNAS 2023). The residue contains the whole dAMP: its 5′ phosphate bonds to the last ADP-ribose unit, and the two sugar beads sit on C4′ and C1′, so C5′ and the ring oxygen have no bead of their own. Rigid chromophore: beads 13–26."><span class="mol-name">Cy3 on PAR</span><span class="mol-meta"><code>PY3</code><span>26 beads · −2</span></span><span class="mol-meta"><span>2′ end of PAR</span></span></button></li>
+          <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="DY5" data-name="Cy5 on a DNA 5′ end" data-beads="14" data-charge="+1" data-site="na" data-note="Each color is one bead. Atoms drawn without beads (the phosphate and beyond) belong to the DNA, which uses its iCon model." data-desc="Cy5 without sulfonates, incorporated at the 5′ end during synthesis (Badiee et al., PNAS 2023). One ring nitrogen carries a propyl chain to the 5′ phosphate, the other a 3-hydroxypropyl group. Rigid chromophore: beads 2–14."><span class="mol-name">Cy5 on DNA</span><span class="mol-meta"><code>DY5</code><span>14 beads · +1</span></span><span class="mol-meta"><span>5′ phosphate</span></span></button></li>
+          <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="RY3" data-name="Cy3 on an RNA 5′ end" data-beads="18" data-charge="−1" data-site="na" data-note="Each color is one bead. Atoms drawn without beads (the phosphate and beyond) belong to the RNA, which uses its iCon model." data-desc="Sulfonated Cy3 coupled to a 5′ amino-C6 arm (Niaki et al., Mol. Cell 2020). Rigid chromophore: beads 5–18."><span class="mol-name">Cy3 on RNA</span><span class="mol-meta"><code>RY3</code><span>18 beads · −1</span></span><span class="mol-meta"><span>5′ phosphate</span></span></button></li>
+          <li class="mol"><button type="button" class="mol-btn dye-btn" data-code="RY5" data-name="Cy5 on an RNA 3′ end" data-beads="20" data-charge="−2" data-site="na" data-note="Each color is one bead. The * is the 3′ oxygen side of the last nucleotide, which uses its iCon model." data-desc="Sulfonated Cy5 coupled to a 3′ amino arm (Niaki et al., Mol. Cell 2020). The residue brings its own phosphate, which bonds to the last nucleotide. Rigid chromophore: beads 6–20."><span class="mol-name">Cy5 on RNA</span><span class="mol-meta"><code>RY5</code><span>20 beads · −2</span></span><span class="mol-meta"><span>3′ end</span></span></button></li>
         </ul>
       </div>
     </div>
@@ -80,6 +85,7 @@
   <h3 id="dye-dlg-title"></h3>
   <p class="mol-dlg-meta" id="dye-dlg-meta"></p>
   <p class="dye-note" id="dye-dlg-note"></p>
+  <p class="dye-note" id="dye-dlg-desc"></p>
 </dialog>
 
 <script>
@@ -97,7 +103,8 @@
       img.alt = 'Bead mapping of ' + d.name;
       document.getElementById('dye-dlg-title').textContent = d.name;
       document.getElementById('dye-dlg-meta').textContent = 'Residue ' + d.code + ' · ' + d.beads + ' beads · net charge ' + d.charge;
-      document.getElementById('dye-dlg-note').textContent = notes[d.site];
+      document.getElementById('dye-dlg-note').textContent = d.note || notes[d.site];
+      document.getElementById('dye-dlg-desc').textContent = d.desc || '';
       dlg.showModal();
     });
   });
